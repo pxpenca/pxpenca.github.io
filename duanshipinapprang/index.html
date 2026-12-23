@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短视频app_短视频创作与观看平台_潮流内容社区</title>
+<meta name="description" content="短视频app打造轻量流畅的短视频创作与观看体验，提供视频拍摄剪辑、话题挑战、直播与潮流内容社区，让每一次分享都更有趣。">
+<meta name="keywords" content="短视频app,短视频创作,视频剪辑,潮流内容社区">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:title" content="短视频app_短视频创作与观看平台_潮流内容社区">
+<meta property="og:description" content="短视频app聚焦轻量创作、智能剪辑与潮流内容社区，支持拍摄、剪辑、发布与互动。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#4f46e5;
+  --brand-2:#7c3aed;
+  --brand-3:#06b6d4;
+  --accent:#f43f5e;
+  --ink:#1e1b2e;
+  --ink-2:#4b4660;
+  --muted:#6f6a83;
+  --line:#e5e3f0;
+  --bg:#f7f7fc;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 12px 32px rgba(31,26,60,.09);
+  --shadow-sm:0 4px 14px rgba(31,26,60,.07);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{width:min(var(--max),92vw);margin-inline:auto}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:.5px}
+h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+h3{font-size:clamp(1.08rem,1.6vw,1.28rem)}
+p{margin:0 0 1em;color:var(--ink-2)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:0 0 10px 0;z-index:200}
+.skip:focus{left:0}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(247,247,252,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;letter-spacing:.2px;white-space:nowrap}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2) 55%,var(--brand-3));
+  color:#fff;font-size:1.05rem;box-shadow:0 6px 16px rgba(79,70,229,.35);
+}
+.logo span{color:var(--brand-2)}
+.nav{margin-left:auto}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:.5rem .7rem;cursor:pointer;color:var(--ink);font-size:1.15rem;line-height:1;
+}
+.nav-toggle:focus-visible{outline:3px solid rgba(79,70,229,.35);outline-offset:2px}
+.nav-list{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.nav-list a{display:block;padding:.5rem .8rem;border-radius:10px;font-size:.94rem;color:var(--ink-2);transition:background .2s,color .2s}
+.nav-list a:hover,.nav-list a:focus-visible{background:#eceafc;color:var(--brand)}
+.header-cta{
+  margin-left:.6rem;padding:.55rem 1.05rem;border-radius:999px;color:#fff;font-size:.9rem;font-weight:600;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 8px 20px rgba(79,70,229,.32);
+  transition:transform .2s,box-shadow .2s;
+}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(79,70,229,.42)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:3.5rem 0 3rem;background:linear-gradient(160deg,#fff 0%,#f0eeff 45%,#eaf7fb 100%)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);opacity:.5;pointer-events:none}
+.hero::before{width:34vw;height:34vw;background:radial-gradient(circle,#a5b4fc,transparent 70%);top:-10vw;right:-6vw}
+.hero::after{width:26vw;height:26vw;background:radial-gradient(circle,#67e8f9,transparent 70%);bottom:-12vw;left:-8vw}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:600;color:var(--brand);
+  background:#eceafc;border-radius:999px;padding:.35rem .85rem;margin-bottom:1rem;letter-spacing:.4px;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero p.lead{font-size:1.05rem;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0 1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.78rem 1.5rem;border-radius:999px;font-weight:600;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(79,70,229,.42)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid rgba(79,70,229,.4);outline-offset:2px}
+.hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap;padding-top:1.2rem;border-top:1px dashed var(--line)}
+.stat b{display:block;font-size:1.5rem;color:var(--ink);line-height:1.2}
+.stat small{color:var(--muted);font-size:.82rem}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:26px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.play-chip{
+  position:absolute;left:-14px;bottom:22px;background:#fff;border-radius:16px;padding:.65rem .9rem;
+  display:flex;align-items:center;gap:.6rem;box-shadow:var(--shadow-sm);
+}
+.play-chip .dot{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-3));display:grid;place-items:center;color:#fff;font-size:.75rem}
+.play-chip span{font-size:.82rem;color:var(--ink-2);font-weight:600}
+
+/* section base */
+section{padding:3.4rem 0}
+.section-head{max-width:42em;margin-bottom:2rem}
+.section-head p{color:var(--muted)}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--brand);margin-bottom:.4rem}
+
+/* feature cards */
+.grid{display:grid;gap:1.25rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;
+  box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d9d5f5}
+.card .ico{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.2rem;
+  background:linear-gradient(135deg,#eceafc,#e0f2fe);color:var(--brand);margin-bottom:.85rem;
+}
+.card h3{margin-bottom:.4rem}
+.card p{font-size:.93rem;margin:0}
+.card .tagline{font-size:.78rem;color:var(--brand-3);font-weight:700;letter-spacing:.6px}
+
+/* filter + search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem}
+.search-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem .5rem .45rem 1rem;flex:1 1 240px;max-width:340px}
+.search-box input{border:0;outline:0;background:transparent;flex:1;font-size:.92rem;color:var(--ink);min-width:0}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.42rem .9rem;font-size:.85rem;cursor:pointer;font-weight:600}
+.search-box button:hover{background:var(--brand-2)}
+.search-box input:focus-visible{outline:none}
+.search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.14)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem .95rem;font-size:.85rem;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.28)}
+.chip:focus-visible{outline:3px solid rgba(79,70,229,.35);outline-offset:2px}
+.hits{font-size:.86rem;color:var(--muted);margin-bottom:1rem}
+.empty{display:none;padding:2.2rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* feed cards */
+.feed-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(3,1fr)}
+.feed-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s;
+}
+.feed-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.feed-card img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .45s}
+.feed-card:hover img{transform:scale(1.05)}
+.thumb{overflow:hidden;position:relative}
+.thumb .badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(30,27,46,.78);color:#fff;font-size:.74rem;
+  padding:.2rem .6rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.feed-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.feed-body h3{font-size:1.02rem;margin:0}
+.feed-body p{font-size:.9rem;margin:0;color:var(--muted)}
+.feed-meta{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted);margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.feed-actions{display:flex;gap:.5rem;margin-top:.4rem}
+.act{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.4rem .5rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:all .18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand);background:#f6f5ff}
+.act:focus-visible{outline:3px solid rgba(79,70,229,.35);outline-offset:2px}
+.act.liked{color:var(--accent);border-color:#ffd5dc;background:#fff1f3}
+.act.saved{color:var(--brand);border-color:#d7d3fa;background:#f2f0ff}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.3rem;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  font-size:1.6rem;font-weight:800;color:var(--brand);opacity:.85;display:block;margin-bottom:.5rem;
+}
+.step h3{margin-bottom:.35rem}
+.step p{font-size:.9rem;margin:0}
+
+/* insights */
+.insights{background:linear-gradient(180deg,#fff,#f1f0fb)}
+.insight-list{display:grid;gap:1rem}
+.insight{
+  display:flex;gap:1.1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s;
+}
+.insight:hover{border-color:#d5d1f3;box-shadow:var(--shadow)}
+.insight .num{
+  flex:0 0 54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:.85rem;font-weight:700;
+  background:linear-gradient(135deg,#eef2ff,#e0f7fb);color:var(--brand);text-align:center;line-height:1.2;
+}
+.insight h3{margin-bottom:.3rem}
+.insight p{margin:0;font-size:.93rem}
+
+/* faq */
+.faq{max-width:840px;margin-inline:auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.faq-item.open{border-color:#cfcaf5;box-shadow:var(--shadow-sm)}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1.05rem 1.2rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q:focus-visible{outline:3px solid rgba(79,70,229,.35);outline-offset:-3px}
+.faq-q .plus{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#eceafc;color:var(--brand);display:grid;place-items:center;font-size:.85rem;transition:transform .25s,background .2s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{display:none;padding:0 1.2rem 1.15rem;font-size:.94rem;color:var(--ink-2)}
+.faq-item.open .faq-a{display:block}
+
+/* cta band */
+.cta-band{
+  margin:1rem auto 3rem;width:min(var(--max),92vw);border-radius:28px;padding:2.6rem 2rem;text-align:center;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#06b6d4);color:#fff;position:relative;overflow:hidden;
+}
+.cta-band::after{content:"";position:absolute;inset:auto -10% -60% -10%;height:60%;background:radial-gradient(ellipse at center,rgba(255,255,255,.28),transparent 70%)}
+.cta-band h2{color:#fff;position:relative}
+.cta-band p{color:rgba(255,255,255,.9);max-width:44em;margin-inline:auto;position:relative}
+.cta-band .btn{position:relative;background:#fff;color:var(--brand);margin-top:.8rem}
+.cta-band .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.2)}
+
+/* footer */
+.site-footer{background:#1b1830;color:#cfcbe4;padding:2.8rem 0 1.6rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+.site-footer p{color:#a8a3c4;font-size:.9rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.site-footer a{font-size:.9rem;color:#bdb8d8;transition:color .2s}
+.site-footer a:hover,.site-footer a:focus-visible{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:space-between;font-size:.83rem;color:#8f8aa9}
+.footer-logo{display:flex;align-items:center;gap:.5rem;color:#fff;font-weight:800;margin-bottom:.7rem}
+.footer-open{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+.footer-open button{border:1px solid rgba(255,255,255,.22);background:transparent;color:#ddd9f0;border-radius:10px;padding:.4rem .8rem;font-size:.82rem;cursor:pointer;transition:all .2s}
+.footer-open button:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* toast & misc */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#1e1b2e;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 12px 28px rgba(30,27,46,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:300;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:1.05rem;
+  box-shadow:0 10px 24px rgba(79,70,229,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .25s;z-index:120;
+}
+.to-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.to-top:hover{filter:brightness(1.08)}
+.to-top:focus-visible{outline:3px solid rgba(79,70,229,.5);outline-offset:2px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .feed-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1.2fr 1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:15.5px}
+  .header-inner{padding:.65rem 0}
+  .nav-toggle{display:block;margin-left:auto}
+  .header-cta{display:none}
+  .nav{margin-left:0}
+  .nav-list{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    padding:.4rem 4vw .8rem;display:none;
+  }
+  .nav-list.open{display:flex}
+  .nav-list a{padding:.7rem .6rem;border-radius:8px}
+  .nav-toggle{order:2}
+  .logo{order:1}
+  .nav{position:static}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .feed-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .insight{flex-direction:column;gap:.7rem}
+  .insight .num{width:54px}
+  .footer-grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero{padding:2.4rem 0 2rem}
+  section{padding:2.6rem 0}
+  .cta-band{padding:2rem 1.2rem;border-radius:22px}
+  .play-chip{left:8px;bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"#website",
+      "name":"短视频app",
+      "url":"https://example.com/",
+      "description":"短视频app聚焦轻量创作、智能剪辑与潮流内容社区，支持拍摄、剪辑、发布与互动。",
+      "inLanguage":"zh-CN",
+      "publisher":{"@id":"#org"}
+    },
+    {
+      "@type":"Organization",
+      "@id":"#org",
+      "name":"短视频app",
+      "url":"https://example.com/",
+      "logo":"https://example.com/logo.png",
+      "sameAs":["https://example.com/community","https://example.com/creator"]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"短视频app支持哪些手机型号？",
+          "acceptedAnswer":{"@type":"Answer","text":"短视频app适配主流安卓与 iOS 设备，安装包保持轻量，常用机型均可流畅拍摄与剪辑。"}
+        },
+        {
+          "@type":"Question",
+          "name":"新手不会剪辑也能在短视频app发布作品吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"可以。短视频app提供自动卡点、字幕识别与一键模板，选择素材即可生成成片。"}
+        },
+        {
+          "@type":"Question",
+          "name":"在短视频app发布内容有哪些规范？",
+          "acceptedAnswer":{"@type":"Answer","text":"平台鼓励原创表达，视频内容与封面需真实清晰，并遵循社区公约与版权规则。"}
+        },
+        {
+          "@type":"Question",
+          "name":"短视频app的社区互动有哪些方式？",
+          "acceptedAnswer":{"@type":"Answer","text":"支持点赞、收藏、评论、弹幕与话题挑战，创作者可在消息中心看到聚合提醒。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="短视频app 首页">
+      <span class="logo-mark" aria-hidden="true">▶</span>
+      <span>短视频<span>app</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="展开导航">☰</button>
+    <nav class="nav" aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#topics">热门话题</a></li>
+        <li><a href="#create">创作流程</a></li>
+        <li><a href="#insights">内容洞察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#download">立即体验</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><i></i>轻量创作 · 潮流表达 · 内容社区</div>
+        <h1>短视频app，让每一段生活都被看见</h1>
+        <p class="lead">短视频app是一款面向年轻创作者的内容平台，聚焦短视频拍摄、智能剪辑与话题互动。无论是街头随拍、美食探店、旅行记录还是才艺分享，打开短视频app就能快速完成从拍摄到发布的完整流程，用流畅的播放体验和清晰的推荐逻辑，把作品送到真正欣赏它的人面前。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">下载短视频app</a>
+          <a class="btn btn-ghost" href="#topics">逛逛热门话题</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>3200+</b><small>活跃话题挑战</small></div>
+          <div class="stat"><b>1.6亿次</b><small>日均播放量</small></div>
+          <div class="stat"><b>98%</b><small>播放流畅率</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80" alt="创作者在短视频app中浏览并剪辑竖屏短视频的画面" loading="eager" width="1000" height="750">
+        <div class="play-chip"><span class="dot" aria-hidden="true">▶</span><span>拍摄 · 剪辑 · 发布</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Core Features</div>
+        <h2>短视频app的核心功能：从拍到发布，一步到位</h2>
+        <p>我们相信好的创作工具应该安静地待在手边。短视频app把拍摄、剪辑、配乐、字幕与分发做成一条顺畅的链路，界面克制、操作直观，让注意力留在内容本身。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="ico" aria-hidden="true">🎥</div>
+          <span class="tagline">拍摄体验</span>
+          <h3>高帧率轻拍摄</h3>
+          <p>支持 1080P 高清拍摄、慢动作与延时摄影，内置防抖与美颜参数微调。手持行走也能拍出稳定画面，夜间场景自动提亮，随手记录即可用。</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico" aria-hidden="true">✂️</div>
+          <span class="tagline">智能剪辑</span>
+          <h3>模板化剪辑工作台</h3>
+          <p>按节奏自动卡点，智能识别语音生成字幕，多轨道支持贴纸、转场与音效叠加。新手选择模板即可成片，进阶创作者可逐帧精修。</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico" aria-hidden="true">🎧</div>
+          <span class="tagline">声音设计</span>
+          <h3>曲库与音效联动</h3>
+          <p>热门配乐按场景分类，翻唱与原声授权清晰标注。剪辑时音乐波形与画面节点对齐，让短视频app的每一帧都踩在节拍上。</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico" aria-hidden="true">🔥</div>
+          <span class="tagline">内容发现</span>
+          <h3>兴趣推荐与同城</h3>
+          <p>兼顾兴趣标签、同城推荐与好友动态，划动切换丝滑流畅。短视频app支持长按倍速、弹幕开关与画面比例切换，观看体验更顺手。</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico" aria-hidden="true">💬</div>
+          <span class="tagline">社区互动</span>
+          <h3>话题挑战与合拍</h3>
+          <p>参与话题挑战、发起合拍、使用同款配乐，互动方式围绕内容展开。评论区支持置顶与回复嵌套，创作者可高效回应粉丝。</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico" aria-hidden="true">🛡️</div>
+          <span class="tagline">安全与合规</span>
+          <h3>内容审核与创作提示</h3>
+          <p>短视频app提供原创声明、版权检测与发布前提示，帮助创作者识别风险素材。举报与申诉通道响应及时，维护清爽的社区氛围。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Trending</div>
+        <h2>热门话题与精选内容</h2>
+        <p>以下内容来自短视频app社区的真实创作方向。你可以用下方搜索框或标签筛选感兴趣的话题，看看不同创作者如何用镜头讲同一个故事。</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <div class="search-box" role="search">
+          <label for="searchInput" class="skip">搜索话题</label>
+          <input id="searchInput" type="search" placeholder="搜索话题，如 美食 / 旅行 / 剪辑" autocomplete="off">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="chips" id="chipGroup" role="group" aria-label="话题标签筛选">
+          <button class="chip active" data-tag="all" type="button">全部</button>
+          <button class="chip" data-tag="美食" type="button">美食</button>
+          <button class="chip" data-tag="旅行" type="button">旅行</button>
+          <button class="chip" data-tag="运动" type="button">运动</button>
+          <button class="chip" data-tag="才艺" type="button">才艺</button>
+          <button class="chip" data-tag="教程" type="button">教程</button>
+        </div>
+      </div>
+
+      <p class="hits" id="hits" aria-live="polite">共 6 个精选内容</p>
+      <div class="feed-grid" id="feedGrid">
+        <article class="feed-card" data-tags="美食" data-title="城市夜宵地图 短视频app 探店">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="短视频app美食频道展示的夜间小吃摊探店画面" loading="lazy" width="800" height="500">
+            <span class="badge">美食</span>
+          </div>
+          <div class="feed-body">
+            <h3>一条街吃三十家：夜宵地图怎么拍</h3>
+            <p>从进店空镜到食物特写，用三段式节奏记录烟火气。创作者用短视频app的自动卡点模板，把整夜素材压缩到 45 秒。</p>
+            <div class="feed-actions">
+              <button class="act like" type="button" data-count="1286">♥ <span>1286</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+            <div class="feed-meta"><span>灯火食记</span><span>·</span><span>2026-11-28</span></div>
+          </div>
+        </article>
+
+        <article class="feed-card" data-tags="旅行" data-title="海边日落 短视频app 旅行">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="短视频app旅行话题中海边日落与海浪的竖屏短视频封面" loading="lazy" width="800" height="500">
+            <span class="badge">旅行</span>
+          </div>
+          <div class="feed-body">
+            <h3>三天两夜海岛行，把日落装进一分钟</h3>
+            <p>用延时摄影记录潮汐变化，配合原声海浪做环境音。短视频app的剪辑工作台可一键统一色调，画面更干净。</p>
+            <div class="feed-actions">
+              <button class="act like" type="button" data-count="942">♥ <span>942</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+            <div class="feed-meta"><span>风向标</span><span>·</span><span>2026-11-25</span></div>
+          </div>
+        </article>
+
+        <article class="feed-card" data-tags="运动" data-title="晨跑打卡 短视频app 运动">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=800&q=80" alt="短视频app运动话题中晨跑者在城市街道上奔跑的画面" loading="lazy" width="800" height="500">
+            <span class="badge">运动</span>
+          </div>
+          <div class="feed-body">
+            <h3>早起二十分钟，城市还没醒的样子</h3>
+            <p>第一视角跑动拍摄加稳定器，跑步节奏天然成为剪辑节点。用短视频app的语音字幕，边跑边讲也能清晰成片。</p>
+            <div class="feed-actions">
+              <button class="act like" type="button" data-count="754">♥ <span>754</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+            <div class="feed-meta"><span>晨光跑者</span><span>·</span><span>2026-11-22</span></div>
+          </div>
+        </article>
+
+        <article class="feed-card" data-tags="才艺" data-title="街头吉他 短视频app 才艺">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80" alt="短视频app才艺频道中街头吉他弹唱表演的近景画面" loading="lazy" width="800" height="500">
+            <span class="badge">才艺</span>
+          </div>
+          <div class="feed-body">
+            <h3>广场角落的一把吉他，围了三十个人</h3>
+            <p>固定机位加上观众反应切换，保留现场收音的粗粝感。短视频app的合拍功能让粉丝可以接唱同一段副歌。</p>
+            <div class="feed-actions">
+              <button class="act like" type="button" data-count="1593">♥ <span>1593</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+            <div class="feed-meta"><span>六弦阿木</span><span>·</span><span>2026-11-20</span></div>
+          </div>
+        </article>
+
+        <article class="feed-card" data-tags="教程" data-title="短视频app 剪辑教程">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="短视频app教程频道中手机剪辑界面与素材时间轴的演示画面" loading="lazy" width="800" height="500">
+            <span class="badge">教程</span>
+          </div>
+          <div class="feed-body">
+            <h3>三分钟学会：用短视频app做出电影感转场</h3>
+            <p>讲清遮罩转场与速度曲线的配合方式，素材全部来自手机实拍。步骤拆解成四段，跟着做一遍就会。</p>
+            <div class="feed-actions">
+              <button class="act like" type="button" data-count="1120">♥ <span>1120</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+            <div class="feed-meta"><span>剪辑小课</span><span>·</span><span>2026-11-18</span></div>
+          </div>
+        </article>
+
+        <article class="feed-card" data-tags="美食" data-title="家常菜 短视频app 美食">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="短视频app美食话题中家常菜出锅装盘的俯拍特写" loading="lazy" width="800" height="500">
+            <span class="badge">美食</span>
+          </div>
+          <div class="feed-body">
+            <h3>下锅到上桌，三菜一汤的二十秒</h3>
+            <p>俯拍备用机位固定，切菜动作踩点剪辑。短视频app的倍速与变速衔接自然，看完就想进厨房。</p>
+            <div class="feed-actions">
+              <button class="act like" type="button" data-count="866">♥ <span>866</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+            <div class="feed-meta"><span>一口小灶</span><span>·</span><span>2026-11-15</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState">没有找到匹配的话题，换个关键词试试，或点击“全部”查看精选内容。</div>
+    </div>
+  </section>
+
+  <section id="create">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Creator Flow</div>
+        <h2>四步完成创作：短视频app的发布流程</h2>
+        <p>很多创作者第一次打开短视频app时会问：需要准备什么？答案很简单，一部手机和一点想记录的心情。以下是完整的创作链路。</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>灵感与选题</h3>
+          <p>在短视频app的灵感页浏览当下话题与热度走势，确定一个具体可拍的选题。建议选题越具体，画面越容易组织。</p>
+        </div>
+        <div class="step reveal">
+          <h3>拍摄素材</h3>
+          <p>用内置相机分段拍摄，注意每组镜头保持 3 到 5 秒。短视频app支持锁定曝光与对焦，避免画面忽明忽暗。</p>
+        </div>
+        <div class="step reveal">
+          <h3>剪辑与配乐</h3>
+          <p>导入素材后套用模板或手动粗剪，添加字幕与音效。短视频app会按语音节奏建议切点，减少反复调整的时间。</p>
+        </div>
+        <div class="step reveal">
+          <h3>发布与互动</h3>
+          <p>填写标题与话题标签，选择封面帧后发布。作品进入推荐池后，在消息中心即可查看点赞、评论与合拍提醒。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights" class="insights">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Insights</div>
+        <h2>内容洞察：短视频app社区正在流行什么</h2>
+        <p>我们整理了近期短视频app社区中表现突出的几类内容形态，供创作者参考。这些观察来自公开作品的播放与互动表现，而非某一账号的个案。</p>
+      </div>
+      <div class="insight-list">
+        <article class="insight reveal">
+          <div class="num" aria-hidden="true">01<br>2026</div>
+          <div>
+            <h3>短平快的“过程感”内容更受欢迎</h3>
+            <p>相比精心布景的成片，观众更愿意为真实过程停留。烹饪从洗菜到出锅、手作从材料到成品，这类内容在短视频app上完播率更稳定。建议保留关键步骤的原声，减少过度包装的旁白。</p>
+          </div>
+        </article>
+        <article class="insight reveal">
+          <div class="num" aria-hidden="true">02<br>2026</div>
+          <div>
+            <h3>同城内容带来更扎实的互动</h3>
+            <p>同城推荐让本地创作者获得更精准的观众。探店、市集、公园路线、骑行线路等主题在短视频app上有明显优势，评论区常常自然形成问答。发布时带上城市与场景标签，更容易被附近的人看到。</p>
+          </div>
+        </article>
+        <article class="insight reveal">
+          <div class="num" aria-hidden="true">03<br>2026</div>
+          <div>
+            <h3>技能型账号靠“可复现”建立信任</h3>
+            <p>剪辑技巧、手机摄影、乐器入门这类教程，只要步骤可复现，就会持续积累收藏与合拍。短视频app支持在视频内嵌步骤节点，观众可跳转查看对应片段，教程类作品的二次观看率因此提升。</p>
+          </div>
+        </article>
+        <article class="insight reveal">
+          <div class="num" aria-hidden="true">04<br>2026</div>
+          <div>
+            <h3>轻量知识分享成为新的内容增量</h3>
+            <p>三句话讲清一个概念、一张图说明一个原理，这类内容正在短视频app上稳定增长。表达的关键在于“只讲一件事”，把信息压缩进十五秒以内，再在文案区补充细节。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="cta-band reveal">
+      <h2>现在就开始，用短视频app记录你的日常</h2>
+      <p>短视频app持续打磨拍摄、剪辑与分发体验，支持安卓与 iOS 双端安装，安装包轻量、启动迅速。创作者可以在这里找到同好，普通观众也能收获每日的轻松一刻。</p>
+      <button class="btn" type="button" id="getAppBtn">获取短视频app</button>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+        <div class="kicker">FAQ</div>
+        <h2>关于短视频app的常见问题</h2>
+        <p>把大家最常问到的问题集中在这里，点击即可展开查看。若仍有疑问，可在评论区留言或通过页脚入口反馈。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">短视频app支持哪些手机型号？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>短视频app适配主流安卓与 iOS 设备，安装包体积控制得较小，近几年的常用机型都能流畅完成拍摄、剪辑与播放。若设备性能较弱，可在设置中开启省流模式，降低预览分辨率。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">新手不会剪辑，能在短视频app发布作品吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>完全可以。短视频app提供自动卡点、语音转字幕与一键模板，导入素材后即可生成成片。新手建议先用模板熟悉流程，再逐步尝试手动调整节奏与色调，提升会非常快。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">在短视频app发布内容有哪些规范？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>平台鼓励原创表达，视频内容与封面需真实清晰，不得使用误导性标题。使用他人音乐与素材时应留意授权说明，涉及人物出镜的作品建议提前获得同意。完整规则可在社区公约中查看。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">短视频app的社区互动有哪些方式？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持点赞、收藏、评论、弹幕、合拍与话题挑战等互动方式。创作者可在消息中心查看聚合提醒，按类型筛选评论与合拍邀请，避免遗漏重要反馈。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark" aria-hidden="true">▶</span>短视频app</div>
+        <p>短视频app是一个聚焦轻量创作与潮流内容分享的短视频平台，提供拍摄、剪辑、配乐与社区互动的一体化体验。</p>
+        <div class="footer-open">
+          <button type="button" class="copy-link">复制本页链接</button>
+          <button type="button" class="report-btn">反馈问题</button>
+        </div>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#topics">热门话题</a></li>
+          <li><a href="#create">创作流程</a></li>
+          <li><a href="#insights">内容洞察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>创作支持</h3>
+        <ul>
+          <li><a href="#create">新手上手</a></li>
+          <li><a href="#topics">话题参与</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#download">下载安装</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>社区与规范</h3>
+        <ul>
+          <li><a href="#faq">发布规范</a></li>
+          <li><a href="#insights">内容洞察</a></li>
+          <li><a href="#topics">优质案例</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 短视频app · 保留所有权利</span>
+      <span>本页内容用于展示短视频app的功能与社区方向</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    if(!toastEl)return;
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* mobile nav */
+  var navToggle=document.getElementById('navToggle');
+  var navList=document.getElementById('navList');
+  navToggle.addEventListener('click',function(){
+    var open=navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕':'☰';
+  });
+  navList.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰';
+    }
+  });
+
+  /* reveal on scroll */
+  var reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12});
+    reveals.forEach(function(el){io.observe(el);});
+  }else{
+    reveals.forEach(function(el){el.classList.add('in');});
+  }
+
+  /* feed filter + search */
+  var grid=document.getElementById('feedGrid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.feed-card'));
+  var chips=Array.prototype.slice.call(document.querySelectorAll('#chipGroup .chip'));
+  var searchInput=document.getElementById('searchInput');
+  var searchBtn=document.getElementById('searchBtn');
+  var hits=document.getElementById('hits');
+  var emptyState=document.getElementById('emptyState');
+  var activeTag='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var text=(card.getAttribute('data-title')||'')+' '+tags+' '+card.textContent.toLowerCase();
+      var tagOk=(activeTag==='all')||tags.indexOf(activeTag)>-1;
+      var qOk=(q==='')||text.indexOf(q)>-1;
+      var ok=tagOk&&qOk;
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    hits.textContent='共 '+shown+' 个精选内容';
+    emptyState.style.display=shown?'none':'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeTag=chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click',function(){applyFilter();toast('已按关键词筛选话题');});
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyFilter();}
+  });
+
+  /* like & save */
+  grid.addEventListener('click',function(e){
+    var btn=e.target.closest('button');
+    if(!btn)return;
+    if(btn.classList.contains('like')){
+      var base=parseInt(btn.getAttribute('data-count'),10)||0;
+      var span=btn.querySelector('span');
+      var liked=btn.classList.toggle('liked');
+      var now=liked?base+1:base;
+      span.textContent=now;
+      btn.firstChild.nodeValue=liked?'♥ ':'♡ ';
+      toast(liked?'已点赞这条内容':'已取消点赞');
+    }
+    if(btn.classList.contains('save')){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      toast(saved?'已加入收藏夹':'已取消收藏');
+    }
+  });
+
+  /* faq accordion */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var isOpen=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',isOpen?'true':'false');
+    });
+  });
+
+  /* get app */
+  var getAppBtn=document.getElementById('getAppBtn');
+  getAppBtn.addEventListener('click',function(){
+    toast('短视频app 安装包获取入口已开启');
+  });
+
+  /* copy link */
+  document.querySelectorAll('.copy-link').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=window.location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){toast('页面链接已复制');},function(){toast('复制失败，请手动复制地址栏链接');});
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=url;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');toast('页面链接已复制');}catch(err){toast('复制失败，请手动复制地址栏链接');}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* report */
+  document.querySelectorAll('.report-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      toast('已记录反馈，感谢你的建议');
+    });
+  });
+
+  /* back to top */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
